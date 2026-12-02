@@ -16,6 +16,7 @@ homography_detection/
 ├── baseline/                   # Training template cropping/masking & Level 1 baseline features (ORB, AKAZE, SIFT)
 ├── utils/                      # Shared types, ROI/preset config, I/O, geometry, and visualisations
 ├── data/                       # Reference training and query images
+├── output/                     # Generated detection JSON, overlays, and keypoint plots
 ├── run_detection.py            # Detection API (detect_query_1/2/3) and CLI entrypoint
 ├── run_benchmark.py            # Multi-method accuracy, runtime, and memory benchmark
 ├── environment.yml             # Conda environment specification
@@ -47,8 +48,8 @@ python run_benchmark.py
 
 ### Baseline (Level 1)
 
-- **Template Preparation (`baseline/templates.py`):** Crops each known object ROI from the training image and applies an optional polygon foreground mask to exclude neighbouring background/objects.
-- **Feature Extraction (`baseline/features.py`):** Extracts local keypoints and descriptors using standard OpenCV detectors — **ORB** (`cv2.ORB_create`), **AKAZE** (`cv2.AKAZE_create`), and **SIFT** (`cv2.SIFT_create`) — as the baseline for comparison against higher-level methods.
+- **Template Preparation (`baseline/templates.py`):** Crops each object ROI and applies an optional polygon mask to exclude neighbouring background.
+- **Feature Extraction (`baseline/features.py`):** Compares standard **ORB**, **AKAZE**, and **SIFT** detectors; **`level1_orb` (ORB)** is used as the current default baseline for its speed while awaiting higher-level methods.
 
 ### Input / Output & Assumptions
 

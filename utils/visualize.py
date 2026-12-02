@@ -18,7 +18,7 @@ from matplotlib.patches import Polygon
 
 from utils.config import DEFAULT_TRAIN_IMAGE
 from utils.io import load_image_bgr
-from utils.types import ObjectTemplate, QueryDetectionOutput
+from utils.types import FeatureSet, ObjectTemplate, QueryDetectionOutput
 
 DEFAULT_BOX_COLOR = "#00E676"
 
@@ -183,6 +183,73 @@ def render_object_matches(
         f"{output.config.feature_method.upper()} | "
         f"Good: {det.matches.good_count}, Inliers: {det.homography.inlier_count} | {status}",
         fontsize=10,
+    )
+    ax.axis("off")
+    fig.tight_layout()
+
+    if save_path is not None:
+        out_path = Path(save_path)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        fig.savefig(out_path, dpi=160, bbox_inches="tight")
+    plt.close(fig)
+    return fig
+
+
+def render_template_keypoints(
+    templates: list[ObjectTemplate],
+    template_features: dict[str, FeatureSet],
+    feature_method: str,
+    save_path: str | Path | None = None,
+) -> plt.Figure:
+    """Render a 2x2 grid of training templates with their detected keypoints."""
+    fig, axes = plt.subplots(2, 2, figsize=(10, 8))
+    for ax, tmpl in zip(axes.flat, templates):
+        feats = template_features[tmpl.name]
+        drawn = cv2.drawKeypoints(
+            tmpl.image_bgr,
+            list(feats.keypoints),
+            None,
+            color=(0, 230, 118),
+            flags=cv2.DRAW_MATCHES_FLAGS_DRAW_RICH_KEYPOINTS,
+        )
+        ax.imshow(cv2.cvtColor(drawn, cv2.COLOR_BGR2RGB))
+        ax.set_title(
+            f"{tmpl.name} | {feature_method.upper()} ({feats.count} kps, "
+            f"{feats.extraction_time_ms:.1f} ms)",
+            fontsize=10,
+            fontweight="bold",
+        )
+        ax.axis("off")
+
+    fig.tight_layout()
+    if save_path is not None:
+        out_path = Path(save_path)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        fig.savefig(out_path, dpi=160, bbox_inches="tight")
+    plt.close(fig)
+    return fig
+
+
+def render_query_keypoints(
+    output: QueryDetectionOutput,
+    save_path: str | Path | None = None,
+) -> plt.Figure:
+    """Render a query image with its detected keypoints."""
+    query_bgr = load_image_bgr(output.query_path)
+    drawn = cv2.drawKeypoints(
+        query_bgr,
+        list(output.query_features.keypoints),
+        None,
+        color=(0, 230, 118),
+        flags=cv2.DRAW_MATCHES_FLAGS_DRAW_RICH_KEYPOINTS,
+    )
+    fig, ax = plt.subplots(figsize=(10, 7.5))
+    ax.imshow(cv2.cvtColor(drawn, cv2.COLOR_BGR2RGB))
+    ax.set_title(
+        f"{Path(output.query_path).name} | {output.config.feature_method.upper()} | "
+        f"{output.query_features.count} kps ({output.query_features.extraction_time_ms:.1f} ms)",
+        fontsize=12,
+        fontweight="bold",
     )
     ax.axis("off")
     fig.tight_layout()

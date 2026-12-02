@@ -37,6 +37,8 @@ from utils.types import (
 from utils.visualize import (
     render_detection_overlay,
     render_object_matches,
+    render_query_keypoints,
+    render_template_keypoints,
     render_training_rois,
 )
 
@@ -274,6 +276,11 @@ def parse_args() -> argparse.Namespace:
         help="Save training image overlay showing the 4 reference ROI boxes.",
     )
     parser.add_argument(
+        "--save-keypoints",
+        action="store_true",
+        help="Save detected keypoint visualisations for templates and queries.",
+    )
+    parser.add_argument(
         "--color-by-object",
         action="store_true",
         help="Use distinct colours per object instead of uniform green boxes.",
@@ -296,6 +303,13 @@ def main() -> None:
         render_training_rois(
             detector.templates,
             save_path=args.output_dir / args.preset / "train_rois.png",
+        )
+    if args.save_keypoints:
+        render_template_keypoints(
+            detector.templates,
+            detector._template_features,
+            config.feature_method,
+            save_path=args.output_dir / args.preset / "train_keypoints.png",
         )
 
     for query_path in args.query:
@@ -326,6 +340,10 @@ def main() -> None:
             save_path=overlay_path,
             color_by_object=args.color_by_object,
         )
+
+        if args.save_keypoints:
+            kps_path = args.output_dir / args.preset / f"{q_name}_keypoints.png"
+            render_query_keypoints(result, save_path=kps_path)
 
         if args.save_matches:
             for tmpl in detector.templates:
