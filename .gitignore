@@ -1,0 +1,17 @@
+# Virtual environment & Python cache
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Project runtime & local folders
+log/
+output/
+doc/
+labs/
+
+# OS & Editor files
+.DS_Store
+.vscode/
+.idea/
+.env

@@ -1,1 +1,62 @@
-# homography_detection
+# Homography-Based Object Detection
+
+A modular computer vision pipeline for detecting and localising known planar objects in query images. The pipeline extracts object templates from a reference training image, computes local keypoints and descriptors, matches correspondences against a query image with outlier filtering, estimates a robust homography matrix, and projects bounding-box corners into the query frame.
+
+## Contributors
+
+- Richard Clark
+- Oshanda Fernando
+- Tyrone Sequeira
+- Jessie W (baseline (level 1), pipeline integration, benchmarking)
+
+## Repository Structure
+
+```text
+homography_detection/
+├── baseline/                   # Training template cropping/masking & Level 1 baseline features (ORB, AKAZE, SIFT)
+├── utils/                      # Shared types, ROI/preset config, I/O, geometry, and visualisations
+├── data/                       # Reference training and query images
+├── run_detection.py            # Detection API (detect_query_1/2/3) and CLI entrypoint
+├── run_benchmark.py            # Multi-method accuracy, runtime, and memory benchmark
+├── environment.yml             # Conda environment specification
+└── requirements.txt            # Pip package requirements
+```
+
+## Installation & Requirements
+
+Requires Python **3.10+** with `opencv-python`, `numpy`, and `matplotlib`:
+
+```bash
+# Conda
+conda env create -f environment.yml
+conda activate homography_detection
+
+# Or pip
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+Run detection or benchmarking:
+
+```bash
+python run_detection.py
+python run_benchmark.py
+```
+
+## Pipeline Architecture
+
+### Baseline (Level 1)
+
+- **Template Preparation (`baseline/templates.py`):** Crops each known object ROI from the training image and applies an optional polygon foreground mask to exclude neighbouring background/objects.
+- **Feature Extraction (`baseline/features.py`):** Extracts local keypoints and descriptors using standard OpenCV detectors — **ORB** (`cv2.ORB_create`), **AKAZE** (`cv2.AKAZE_create`), and **SIFT** (`cv2.SIFT_create`) — as the baseline for comparison against higher-level methods.
+
+### Input / Output & Assumptions
+
+- **Inputs:** A reference training image with known object ROIs (configured in `utils/config.py`) and one or more uncropped query images.
+- **Outputs:** JSON bounding-box corners (`[TL, TR, BR, BL]`, or `null` if absent), runtime/memory telemetry, overlay plots, and benchmark summaries.
+- **Assumptions:** Objects are treated as approximately planar; no external object-detection models or query-image location manipulation are used.
+
+
+## Benchmarking
+
+`run_benchmark.py` evaluates every preset in `LEVEL_PRESETS` (`utils/config.py`) across all query images. Measuring runtime, memory footprint, and detection accuracy/inliers and outputs comparative charts and tables to the [benchmark summary](benchmark/benchmark_summary.md).

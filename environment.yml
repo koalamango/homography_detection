@@ -1,0 +1,11 @@
+name: homography_detection
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11
+  - numpy>=1.26,<2.3
+  - matplotlib>=3.8
+  - pip
+  - pip:
+      - opencv-python>=4.10.0,<5.0.0
