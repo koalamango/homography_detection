@@ -16,6 +16,7 @@ homography_detection/
 ├── baseline/                   # Training template cropping/masking & Level 1 baseline features (ORB, AKAZE, SIFT)
 ├── utils/                      # Shared types, ROI/preset config, I/O, geometry, and visualisations
 ├── data/                       # Reference training and query images
+├── benchmark/                  # Stage-level and end-to-end benchmark reports
 ├── output/                     # Generated detection JSON, overlays, and keypoint plots
 ├── run_detection.py            # Detection API (detect_query_1/2/3) and CLI entrypoint
 ├── run_benchmark.py            # Multi-method accuracy, runtime, and memory benchmark
@@ -60,4 +61,11 @@ python run_benchmark.py
 
 ## Benchmarking
 
-`run_benchmark.py` evaluates every preset in `LEVEL_PRESETS` (`utils/config.py`) across all query images. Measuring runtime, memory footprint, and detection accuracy/inliers and outputs comparative charts and tables to the [benchmark summary](benchmark/benchmark_summary.md).
+`run_benchmark.py` supports separate per-stage evaluation and end-to-end pipeline comparison across runtime, memory footprint, keypoint coverage, and detection accuracy:
+
+```bash
+python run_benchmark.py --stage <part-name>
+python run_benchmark.py --stage pipeline
+```
+
+Full reports, CSV tables, and comparison charts are saved in [`benchmark/`](benchmark/).

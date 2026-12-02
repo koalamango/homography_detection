@@ -1,0 +1,4 @@
+method,tp,fp,fn,tn,precision,recall,mean_extract_ms,mean_match_ms,mean_homog_ms,mean_query_ms,peak_mem_kb,desc_mem_kb
+level1_orb,0,0,7,5,0.0,0.0,8.23,0.0,0.0,8.3,677.4,311.7
+level1_akaze,0,0,7,5,0.0,0.0,14.75,0.0,0.0,14.81,1037.9,240.8
+level1_sift,0,0,7,5,0.0,0.0,19.65,0.0,0.0,19.71,5437.8,2836.7

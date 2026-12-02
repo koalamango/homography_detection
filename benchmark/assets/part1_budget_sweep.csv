@@ -1,0 +1,10 @@
+method,budget,mean_query_kps,mean_cov_pct,mean_median_ms
+level1_orb,500,500.0,33.9,7.15
+level1_orb,1000,1000.0,40.1,8.22
+level1_orb,3000,2990.0,62.0,8.18
+level1_akaze,500,500.0,50.5,14.74
+level1_akaze,1000,952.0,57.8,15.13
+level1_akaze,3000,2009.0,69.8,15.05
+level1_sift,500,500.0,58.9,12.15
+level1_sift,1000,1000.0,66.7,13.44
+level1_sift,3000,2453.0,85.4,15.94
